@@ -1,15 +1,14 @@
+##########################################
+#hacker (invasao de usuario)
+##########################################
+
 from colorama import init, Fore
 import time
 
-#############################################
-#hacker (invasao de usuario)
-##################################################
 
-
-
-##################################################
+##########################################
 # Rotina de login
-#################################################
+##########################################
 def login():
     login_correto = "admin"
     senha_correta = "1234"
@@ -51,7 +50,7 @@ def login():
 # Funçao para acesso aos arquivos
 ##########################
 def acessar_arquivo():
-# TENTANDO ABRIR ARQUIVOS DO SISTEMA
+
     abrir_arquivo = input("ACCESS SYSTEM FILES? (Y/N): ").lower() #str
 
     if abrir_arquivo != "y":    
@@ -63,7 +62,7 @@ def acessar_arquivo():
         print("\nSCANNING SYSTEM DIRECTORY...")
         time.sleep(1)
 
-        for arquivo in lista_de_arquivos:    # Este for mostra a relação dos arquivos da array "lista_de_arquivos"
+        for arquivo in lista_de_arquivos:   
             print("FILE DETECTED: ", arquivo)
             time.sleep(0.4)
 
@@ -80,26 +79,30 @@ def acessar_arquivo():
         time.sleep(1)
 
         while True:
+
+            nome = input("\nFILE NAME ").strip().lower()
+
             if nome == "relatorio.pdf":
-                print(Fore.GREEN + "Dados do cliente: Giovana")
-                print("Link do relatório: https://www.exemplo.***\n\n")
-                time.sleep(1)
+                print(Fore.GREEN + "Dados do cliente: Giovana\n")
+                print(Fore.GREEN + "Endereço: Rua das Flores, 123\n")
                 break
+
             elif nome == "banco.docx":
-                print(Fore.GREEN + "Dados do cliente: Giovana")
-                print("Segredo bancário: Cliente VIP")
-                print("Conta: 45829  |  Senha do banco: 167\n\n")
-                time.sleep(1)
+                print(Fore.GREEN + "Segredo bancário: Cliente VIP\n")
+                print(Fore.GREEN + "numero: 1234567890\n")
                 break
+
             elif nome == "dados.txt":
-                print(Fore.BLUE + "Dados do cliente: Giovana")
-                print("Informações pessoais: CPF 123.456.789-00\n\n")
-                time.sleep(1)
+                print(Fore.BLUE + "Informações pessoais: CPF 123.456.789-00\n")
                 break
-             
+
+            else:
+                print(Fore.RED + "ERROR: FILE NOT FOUND")
+                print("Voltando para lista de arquivos...\n")
+                    
 
         print(Fore.RED + "[FIREWALL ALERT] SYSTEM BREACH DETECTED] ===============================\n\n")
-        #ERRO NO SISTEMA    
+        #ERRO NO SISTEMA / invasão 
 
         print("ERROR 401 - UNAUTHORIZED ACCESS")
         time.sleep(0.1)
@@ -148,7 +151,7 @@ print("IP:", ip, "\n")
 
 time.sleep(1)
     
-login()  # aqui a chamada da função de login   
+login()
 
 
 
